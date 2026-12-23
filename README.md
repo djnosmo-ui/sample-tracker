@@ -11,6 +11,7 @@ I work in tech and spend a lot of time learning AI, APIs, and automation by buil
 ## What It Does
 
 - **Song Lookup**: Enter a title, a title and artist, or just an artist. You can also describe a song by the sample or samples in it, and it finds songs that match.
+- **Scene Recognition**: If a screenshot doesn't show the title or time, it tries to recognize the movie or show and the scene, then estimates when it happens. Estimates are labeled, and it checks with you before logging them.
 - **Screenshot & Note Parsing**: Extracts movie/show titles, timestamps (including time-remaining counters like `-02:19:56`), and your descriptions from screenshots or casual prompts.
 - **Automatic WhoSampled Enrichment**: Looks up the **WhoSampled Song Page** for tracks and populates a comma-separated, hyperlinked list of original samples in **WhoSampled Samples Pages**.
 - **Direct Streaming & Video Links**: Pulls direct links to the streaming platform you mention (e.g., HBO Max, Splice, Reddit) plus official audio, music videos, and sample breakdown videos from YouTube as comma-separated active hyperlinks.
@@ -27,6 +28,23 @@ I work in tech and spend a lot of time learning AI, APIs, and automation by buil
 | Several samples in it | *"It samples David Axelrod's The Human Abstract and Pekka Pohjola's The Madness Subsides"* | Finds songs that use all of them, or the closest matches |
 
 Lookups depend on what's been documented online, so lesser-known tracks and samples may not turn up.
+
+## Using Movie and TV Screenshots
+
+| Your screenshot shows | What you get |
+| :--- | :--- |
+| Title and time | The exact title and time, read from the screen |
+| Time but no title | Its best match for the movie or show, for you to confirm |
+| Title but no time | An estimated time based on the scene, such as `~01:42:00 (estimate)` |
+| Just the scene | Its best match for the title and an estimated time, for you to confirm |
+
+If it can't work out the scene, it asks for any one of these:
+
+- a screenshot of the paused video with the title and time showing
+- a description of the sample, such as the line or sound
+- the title and the time the sample happens
+
+**For an exact time, pause the video so the title and time are showing.** Recognition works best on well-known scenes, and times can differ between versions of a movie. A still image has no sound, so say which line or sound you want.
 
 ## Use It as a Prompt (No Install)
 
@@ -53,9 +71,18 @@ FINDING A SONG: when I enter a song, work out which one I mean before you log it
 - Several samples in the song: find songs that use all of them. If none do, show the closest matches and what each is missing.
 When there are several possible songs, show up to five as a numbered list with artist, title, year and matching samples, and let me pick. If a sample appears in many songs, ask for a detail such as genre or era to narrow it down. Check alternate and foreign-language titles too. If nothing matches, say so and ask for another detail, such as a lyric.
 
+READING A MOVIE OR TV SCREENSHOT: try to work out the title, scene and time from the image before asking me for anything.
+- Read any title, episode, time, time remaining or subtitles on screen. A time shown by the player is exact.
+- If the title isn't showing, recognize it from the setting, costumes, props, on-screen text and subtitles, then check it on the web. Tell me how sure you are and why.
+- If the time isn't showing, work out which scene it is and search for where it falls in the movie or episode. Write it as an estimate, such as ~01:42:00 (estimate), or give a range. Never present an estimate as exact.
+- Ask me to confirm any title you recognized or time you estimated before you log it.
+- If you can't tell, ask me for any one of these: a screenshot of the paused video with the title and time showing; a description of the sample, such as the line or sound; or the title and the time it happens.
+- A still image has no sound, so if I haven't said what I want to sample, ask me. Never invent a title, time or line of dialogue.
+- If you can't view images, say so during setup and ask for the title and time, or a description, instead.
+
 FOR EACH SAMPLE, fill in these nine columns, in this order:
 1. Title: Artist - Song Name, or the movie or show title
-2. Time: timestamp or time-remaining counter, such as -02:19:56
+2. Time: timestamp or time-remaining counter, such as -02:19:56, or a labeled estimate
 3. Description: my note, lightly cleaned up
 4. Song Used In: leave blank unless I tell you
 5. Sample Type: Dialogue / Movie, Instrument / Movie, Sample Pack, Bootleg / Remix, Music / Reference, or similar
@@ -69,7 +96,7 @@ RULES
 - If you can't search the web, say so during setup, leave the link columns blank, and ask me to confirm any song match.
 - If you can edit my sheet, add a new row and don't change existing rows, headers or formatting.
 - If you can't, give me the row as tab-separated text in a code block, so I can paste it into my spreadsheet. Include the header row the first time.
-- If a screenshot cuts off the time, tell me and fill in the rest.
+- If a screenshot cuts off the time and you can't estimate it, tell me and fill in the rest.
 - If I give only an artist and don't want to pick a track, log the artist's name as the Title and link their WhoSampled page.
 
 Start with setup now.
@@ -86,7 +113,7 @@ Start with setup now.
 | Column | Purpose |
 | :--- | :--- |
 | `Title` | Artist - Song Name, or Movie/Show Title |
-| `Time` | Timestamp or time-remaining counter (e.g., `-02:19:56`) |
+| `Time` | Timestamp or time-remaining counter (e.g., `-02:19:56`), or a labeled estimate |
 | `Description` | Your note about the sound, line, or scene |
 | `Song Used In` | Track where you eventually used the sample |
 | `Sample Type` | `Dialogue / Movie`, `Instrument / Movie`, `Sample Pack`, `Bootleg / Remix`, etc. |
@@ -114,11 +141,11 @@ You need a Google account and an AI agent with:
 | :--- | :--- | :--- |
 | Google Sheets (read and edit) | Logging entries to your sheet | Yes |
 | Web search | Song lookup, plus WhoSampled, YouTube and streaming links | Yes |
-| Image input | Reading screenshots | Only for screenshots |
+| Image input | Reading screenshots and recognizing scenes | Only for screenshots |
 | Gmail (read) | Finding sample ideas in your email | Optional |
 | Google Keep (read) | Finding sample ideas in your notes | Optional |
 
-**Works with any agent:** the skill has no agent-specific steps, so any agent with the access above should be able to run it. It was built and tested on Gemini. The guided setup, song lookup and prompt version are newer and haven't been tested on any agent yet. Connections vary: some can read Google Sheets but not edit them, and many don't include Keep. If yours can't reach Keep, paste your notes into the chat.
+**Works with any agent:** the skill has no agent-specific steps, so any agent with the access above should be able to run it. It was built and tested on Gemini. The guided setup, song lookup, scene recognition and prompt version are newer and haven't been tested on any agent yet. Connections vary: some can read Google Sheets but not edit them, and many don't include Keep. If yours can't reach Keep, paste your notes into the chat.
 
 ## Install the Skill
 
@@ -134,7 +161,7 @@ To change your answers later, say *"Change my Sample Tracker settings."*
 
 ## What's in This Repo
 
-- [`SKILL.md`](SKILL.md): the skill itself, with its guided setup, song lookup, workflow and enrichment rules
+- [`SKILL.md`](SKILL.md): the skill itself, with its guided setup, song lookup, scene recognition, workflow and enrichment rules
 - `README.md`: this page, including the prompt version
 
 ## Built with AI

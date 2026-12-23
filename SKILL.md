@@ -26,7 +26,7 @@ Run this before logging anything if you don't have the user's Sample Tracker set
 - The user gives a song title, a title and artist, or just an artist.
 - The user describes a song by the sample or samples in it, such as "the track that samples David Axelrod's The Human Abstract".
 - The user describes a sound, quote, dialogue line, instrument, or track they want to sample.
-- The user uploads a screenshot of a streaming app, movie, TV show, or video player showing a title and timestamp or time remaining.
+- The user uploads a screenshot of a streaming app, movie, TV show, or video player, with or without the title and time showing.
 - The user asks to scan notes or emails for sample ideas and add them to their tracker.
 - The user adds a song or artist to remix or bootleg and needs original sample credits and video links.
 
@@ -51,11 +51,27 @@ When the entry is a song, work out which one it is before logging it. Search the
 
 Then log the chosen song using the workflow below.
 
+## Reading a Movie or TV Screenshot
+
+Try to work out the title, the scene and the time from the image before asking the user for anything.
+
+1. **Read what's on screen.** Look for a title, episode, timestamp, time remaining, progress bar and subtitles. A time shown by the player is exact, so use it as shown.
+2. **If the title isn't showing, recognize it visually.** Use the setting, costumes, props, on-screen text, subtitles and the look of the scene. Search the web to check. Say which title you think it is, how sure you are and why.
+3. **If the time isn't showing, estimate it from the scene.** Work out which scene it is, then search for where it falls, using subtitle or quote timings, scene breakdowns or clips. If you only know roughly where it falls, give a range.
+4. **Label estimates.** Write them as `~01:42:00 (estimate)`, never as an exact time. Versions and cuts can run at different times, so ask the user to check the spot.
+5. **Confirm before logging.** If you recognized the title or estimated the time, ask the user to confirm it, even if they chose to have rows added straight away.
+6. **If you can't tell, ask for any one of these:**
+   - a screenshot of the paused video with the title and time showing
+   - a description of the sample, such as the line, sound or what's happening
+   - the title and the time the sample happens
+
+A still image has no sound. If the user hasn't said what they want to sample, ask, or suggest the line shown in the subtitles. Never invent a title, a time or a line of dialogue.
+
 ## Workflow
 
 1. **Extract Core Entry Details**
    - Identify the **Title** (Artist - Song Name for music, or Movie/Show Title for visual media).
-   - Extract the **Time** (timestamp or time-remaining counter such as `-02:19:56`) from text or screenshots.
+   - Extract the **Time** (timestamp or time-remaining counter such as `-02:19:56`) from text or screenshots, or a labeled estimate such as `~01:42:00 (estimate)`.
    - Capture the user's **Description** verbatim or concisely cleaned up.
    - Classify the **Sample Type** (e.g., `Dialogue / Movie`, `Instrument / Movie`, `Sample Pack`, `Bootleg / Remix`, `Music / Reference`).
 
@@ -73,5 +89,6 @@ Then log the chosen song using the workflow below.
 ## Gotchas
 
 - Always include active hyperlinks inside comma-separated lists when multiple WhoSampled sample pages or YouTube video sources exist.
-- If a screenshot cuts off the timestamp, explicitly tell the user and record the remaining visible details until they provide the time.
+- If a screenshot cuts off the timestamp and you can't estimate it from the scene, explicitly tell the user and record the remaining visible details until they provide the time.
+- If a screenshot comes out black, the streaming app may block screenshots. Ask for the title and time, or a description of the sample.
 - If the user gives only an artist and doesn't want to pick a track, log the artist's name as the Title with a link to their WhoSampled page.
