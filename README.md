@@ -1,6 +1,6 @@
 # Sample Tracker (`sample-tracker`)
 
-> An AI agent skill that turns quick sample descriptions, movie/TV screenshots, and scattered notes into a structured **Things to Sample** Google Sheet—automatically enriched with streaming links, WhoSampled sample trees, and YouTube video sources. Built with Gemini, and written to work with any AI agent that can edit Google Sheets and search the web.
+> An AI agent skill that turns quick sample descriptions, movie/TV screenshots, and scattered notes into a structured **Things to Sample** Google Sheet—automatically enriched with streaming links, WhoSampled sample trees, and YouTube video sources. Built to work with any AI agent. Built and tested on Gemini.
 
 **Two ways to use it:** [copy the prompt](#use-it-as-a-prompt-no-install) into the AI app you already use, or [install the skill](#install-the-skill). Both start by asking you a few questions to get set up.
 
@@ -97,7 +97,7 @@ You need a Google account and an AI agent with:
 | Gmail (read) | Finding sample ideas in your email | Optional |
 | Google Keep (read) | Finding sample ideas in your notes | Optional |
 
-The skill was built and used with Gemini. It has no Gemini-specific steps, so other agents connected to Google Workspace should work too, but they haven't been tested yet. Connections vary: some can read Google Sheets but not edit them, and many don't include Keep. If yours can't reach Keep, paste your notes into the chat.
+**Works with any agent:** the skill has no agent-specific steps, so any agent with the access above should be able to run it. It was built and tested on Gemini. The guided setup and the prompt version are newer and haven't been tested on any agent yet. Connections vary: some can read Google Sheets but not edit them, and many don't include Keep. If yours can't reach Keep, paste your notes into the chat.
 
 ## Install the Skill
 
