@@ -11,7 +11,7 @@ I work in tech and spend a lot of time learning AI, APIs, and automation by buil
 ## What It Does
 
 - **Song Lookup**: Enter a title, a title and artist, or just an artist. You can also describe a song by the sample or samples in it, and it finds songs that match.
-- **Scene Recognition**: If a screenshot doesn't show the title or time, it tries to recognize the movie or show and the scene, then estimates when it happens. Estimates are labeled, and it checks with you before logging them.
+- **Scene Recognition**: If a screenshot doesn't show the title or time, it tries to recognize the movie or show and the scene, then looks up when it happens. If it can't find a reliable time, it asks you instead of guessing.
 - **Screenshot & Note Parsing**: Extracts movie/show titles, timestamps (including time-remaining counters like `-02:19:56`), and your descriptions from screenshots or casual prompts.
 - **Automatic WhoSampled Enrichment**: Looks up the **WhoSampled Song Page** for tracks and populates a comma-separated, hyperlinked list of original samples in **WhoSampled Samples Pages**.
 - **Direct Streaming & Video Links**: Pulls direct links to the streaming platform you mention (e.g., HBO Max, Splice, Reddit) plus official audio, music videos, and sample breakdown videos from YouTube as comma-separated active hyperlinks.
@@ -35,8 +35,8 @@ Lookups depend on what's been documented online, so lesser-known tracks and samp
 | :--- | :--- |
 | Title and time | The exact title and time, read from the screen |
 | Time but no title | Its best match for the movie or show, for you to confirm |
-| Title but no time | An estimated time based on the scene, such as `~01:42:00 (estimate)` |
-| Just the scene | Its best match for the title and an estimated time, for you to confirm |
+| Title but no time | An estimated time if it finds a source for the scene, such as `~01:42:00 (estimate)`. Otherwise it asks you for the time |
+| Just the scene | Its best match for the title, for you to confirm, and the time handled the same way |
 
 If it can't work out the scene, it asks for any one of these:
 
@@ -44,7 +44,7 @@ If it can't work out the scene, it asks for any one of these:
 - a description of the sample, such as the line or sound
 - the title and the time the sample happens
 
-**For an exact time, pause the video so the title and time are showing.** Recognition works best on well-known scenes, and times can differ between versions of a movie. A still image has no sound, so say which line or sound you want.
+**For an exact time, pause the video so the title and time are showing.** Recognition works best on well-known scenes and can mix up similar-looking movies, so check its answer. Times can also differ between versions of a movie. A still image has no sound, so say which line or sound you want.
 
 ## Use It as a Prompt (No Install)
 
@@ -73,8 +73,9 @@ When there are several possible songs, show up to five as a numbered list with a
 
 READING A MOVIE OR TV SCREENSHOT: try to work out the title, scene and time from the image before asking me for anything.
 - Read any title, episode, time, time remaining or subtitles on screen. A time shown by the player is exact.
-- If the title isn't showing, recognize it from the setting, costumes, props, on-screen text and subtitles, then check it on the web. Tell me how sure you are and why.
-- If the time isn't showing, work out which scene it is and search for where it falls in the movie or episode. Write it as an estimate, such as ~01:42:00 (estimate), or give a range. Never present an estimate as exact.
+- If the title isn't showing, recognize it from the setting, costumes, props, on-screen text and subtitles, then check it on the web. Tell me how sure you are and why. Unless something in the image clearly identifies it, give your top two or three guesses.
+- If the time isn't showing, work out which scene it is, then search the web for a source that gives its time, such as subtitle or quote timings, or a timestamped clip. If you find one, write it as an estimate, such as ~01:42:00 (estimate), and name the source.
+- If no source gives the time, don't give a timestamp or a range in minutes, because times from memory are often wrong. Say whether it's early, middle or late in the movie, leave Time blank, and ask me for the time.
 - Ask me to confirm any title you recognized or time you estimated before you log it.
 - If you can't tell, ask me for any one of these: a screenshot of the paused video with the title and time showing; a description of the sample, such as the line or sound; or the title and the time it happens.
 - A still image has no sound, so if I haven't said what I want to sample, ask me. Never invent a title, time or line of dialogue.
@@ -145,7 +146,7 @@ You need a Google account and an AI agent with:
 | Gmail (read) | Finding sample ideas in your email | Optional |
 | Google Keep (read) | Finding sample ideas in your notes | Optional |
 
-**Works with any agent:** the skill has no agent-specific steps, so any agent with the access above should be able to run it. It was built and tested on Gemini. The guided setup, song lookup, scene recognition and prompt version are newer and haven't been tested on any agent yet. Connections vary: some can read Google Sheets but not edit them, and many don't include Keep. If yours can't reach Keep, paste your notes into the chat.
+**Works with any agent:** the skill has no agent-specific steps, so any agent with the access above should be able to run it. It was built and tested on Gemini. The prompt version, including guided setup, song lookup and screenshots, was also tried in Gemini in December 2026. The newer parts of the installed skill haven't been tested on any agent yet. Connections vary: some can read Google Sheets but not edit them, and many don't include Keep. If yours can't reach Keep, paste your notes into the chat.
 
 ## Install the Skill
 

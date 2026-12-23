@@ -56,9 +56,11 @@ Then log the chosen song using the workflow below.
 Try to work out the title, the scene and the time from the image before asking the user for anything.
 
 1. **Read what's on screen.** Look for a title, episode, timestamp, time remaining, progress bar and subtitles. A time shown by the player is exact, so use it as shown.
-2. **If the title isn't showing, recognize it visually.** Use the setting, costumes, props, on-screen text, subtitles and the look of the scene. Search the web to check. Say which title you think it is, how sure you are and why.
-3. **If the time isn't showing, estimate it from the scene.** Work out which scene it is, then search for where it falls, using subtitle or quote timings, scene breakdowns or clips. If you only know roughly where it falls, give a range.
-4. **Label estimates.** Write them as `~01:42:00 (estimate)`, never as an exact time. Versions and cuts can run at different times, so ask the user to check the spot.
+2. **If the title isn't showing, recognize it visually.** Use the setting, costumes, props, on-screen text, subtitles and the look of the scene. Search the web to check. Say which title you think it is, how sure you are and why. Unless something in the image clearly identifies it, give your top two or three guesses, since similar-looking movies are easy to mix up.
+3. **If the time isn't showing, look for it. Don't work it out from memory.** Decide which scene it is, then search for a source that gives its time, such as subtitle or quote timings, a scene breakdown or a timestamped clip.
+   - **A source gives the time:** write it as `~01:42:00 (estimate)` and name the source.
+   - **No source gives the time:** don't give a timestamp or a range in minutes. Say roughly where it falls (early, middle or late in the movie), leave **Time** blank, and ask the user for the time.
+4. **Label estimates.** Never present an estimate as exact. Versions and cuts can run at different times, so ask the user to check the spot.
 5. **Confirm before logging.** If you recognized the title or estimated the time, ask the user to confirm it, even if they chose to have rows added straight away.
 6. **If you can't tell, ask for any one of these:**
    - a screenshot of the paused video with the title and time showing
