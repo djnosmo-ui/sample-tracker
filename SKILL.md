@@ -1,11 +1,25 @@
 ---
 name: sample-tracker
-description: Automatically log music, movie, TV, and video samples into a Google Sheets "Things to Sample" tracker. Use when the user describes a sample idea, uploads a screenshot of a movie/show/timestamp, mentions wanting to sample a song or sound, or asks to update their sample tracker with WhoSampled and YouTube video links.
+description: Automatically log music, movie, TV, and video samples into a Google Sheets "Things to Sample" tracker. Use when the user describes a sample idea, uploads a screenshot of a movie/show/timestamp, mentions wanting to sample a song or sound, asks to update their sample tracker with WhoSampled and YouTube video links, or asks to set up or reconfigure the tracker.
 ---
 
 # Sample Tracker
 
 Automatically capture, enrich, and log music, movie, TV, and audio sample ideas into a structured Google Sheet so the user only needs to describe the entry or drop a screenshot.
+
+## First Run: Guided Setup
+
+Run this before logging anything if you don't have the user's Sample Tracker settings, or when they ask to change them. If they opened with a sample idea, keep it and log it once setup is done.
+
+1. **Say what's coming.** Tell the user you're going to ask them a few questions to get the tracker configured.
+2. **Explain briefly.** Say that Sample Tracker turns descriptions and screenshots into rows in a Google Sheet, with streaming, WhoSampled and YouTube links added. The configuration tells you which sheet to use, where to look for ideas, and how they like entries logged.
+3. **Ask these one at a time**, waiting for each answer. Offer the default so they can just say "yes".
+   1. Do you already have a "Things to Sample" sheet, or should I create one? (If they have one, ask for its link. If you can't create or edit sheets, say so and offer rows they can paste in.)
+   2. Which streaming services and sample sites do you use most? (Default: ask each time it isn't clear.)
+   3. Should I look for sample ideas in Gmail or Google Keep when you ask? (Default: no. Only offer the ones you can access.)
+   4. Should I add rows straight away, or show you each one first? (Default: show first.)
+4. **Confirm.** Check that the sheet has the nine columns listed under Workflow. Ask before changing an existing sheet's headers. Then show a short "Sample Tracker settings" summary and save it to memory if you can. If you can't, ask the user to keep the summary and paste it into new chats.
+5. **Start.** Invite them to describe their first sample or drop a screenshot.
 
 ## When to Use
 
