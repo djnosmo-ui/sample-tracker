@@ -33,7 +33,7 @@ Click the copy button in the corner of the box, paste it into a new chat in Chat
 
 ### Tested On
 
-The original skill was built and tested on Gemini. The prompt version was tried in Gemini in December 2026 with a Spotify link, a dead link, a YouTube movie clip, a web article, a lyric, a sample description, a screenshot and a short spoken audio file. Recognizing a song from its sound hasn't been tested, and neither have the newer parts of the installed skill (guided setup, the identification step, song lookup and scene recognition). No other agent has been tested yet.
+The original skill was built and tested on Gemini. The prompt version was tried in Gemini in December 2026 with a Spotify link, a dead link, a YouTube movie clip, a web article, a lyric, a sample description, a screenshot, a short spoken audio file and a 40-second song clip with no title or artist tags. It got the song right from the sung words. The prompt hasn't been tested with instrumentals or live sound. The newer parts of the installed skill (guided setup, the identification step, song lookup and scene recognition) haven't been tested yet, and neither has any other agent.
 
 Many AI apps can't recognize a song from audio alone. If yours can't, paste in the result from a music recognition app such as Shazam. AI lookups can be wrong, so check sample credits before relying on them.
 
