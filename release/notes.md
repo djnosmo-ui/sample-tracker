@@ -35,6 +35,8 @@ Click the copy button in the corner of the box, paste it into a new chat in Chat
 
 The original skill was built and tested on Gemini. The prompt version was tried in Gemini in December 2026 with a Spotify link, a dead link, a YouTube movie clip, a web article, a lyric, a sample description, a screenshot, a short spoken audio file and a 40-second song clip with no title or artist tags. It got the song right from the sung words. The prompt hasn't been tested with instrumentals or live sound. The newer parts of the installed skill (guided setup, the identification step, song lookup and scene recognition) haven't been tested yet, and neither has any other agent.
 
+**"Confirmed" can be overstated:** in one test, Gemini called a YouTube clip "Confirmed" when it had only seen the link in search results. The movie was right, but the prompt says to call that "Likely". Check a "Confirmed" match before relying on it.
+
 Many AI apps can't recognize a song from audio alone. If yours can't, paste in the result from a music recognition app such as Shazam. AI lookups can be wrong, so check sample credits before relying on them.
 
 ### What's in the Zip
