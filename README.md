@@ -187,6 +187,8 @@ You need a Google account and an AI agent with:
 
 **Works with any agent:** the skill has no agent-specific steps, so any agent with the access above should be able to run it. It was built and tested on Gemini. The prompt version was also tried in Gemini in December 2026, with a Spotify link, a dead link, a YouTube movie clip, a web article, a lyric, a sample description, a screenshot, a short spoken audio file and a 40-second song clip with no title or artist tags. It got the song right from the sung words. The prompt hasn't been tested with instrumentals or live sound. The newer parts of the installed skill (guided setup, the identification step, song lookup and scene recognition) haven't been tested yet, and neither has any other agent. Connections vary: some can read Google Sheets but not edit them, and many don't include Keep. If yours can't reach Keep, paste your notes into the chat.
 
+**"Confirmed" can be overstated:** in one test, Gemini called a YouTube clip "Confirmed" when it had only seen the link in search results. The movie was right, but the prompt says to call that "Likely". Check a "Confirmed" match before relying on it.
+
 ## Install the Skill
 
 1. Download [`SKILL.md`](SKILL.md) from this repo, or get the zip from the [latest release](https://github.com/djnosmo-ui/sample-tracker/releases/latest).
